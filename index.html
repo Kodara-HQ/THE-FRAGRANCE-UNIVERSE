@@ -641,7 +641,30 @@ $("#oc").onclick=()=>drawer(true);
 const closeCart=()=>{done=null;drawer(false)};
 $("#cx").onclick=closeCart;$("#scrim").onclick=closeCart;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#cart").classList.contains("open"))closeCart()});
-const wa=o=>`New order ${o.no} - The Fragrance Universe\n${o.items.map(i=>`${i.q} x ${i.n} (${i.s}) @ ${GH(i.p)}`).join("\n")}\nDelivery: ${o.zone} ${GH(o.fee)}\nTotal: ${GH(o.total)}\nPayment: ${o.pay==="momo"?"Mobile money":"Pay on delivery"}\nName: ${o.name}\nPhone: ${o.phone}\nAddress: ${o.addr}`;
+const SITE="https://kodara-hq.github.io/THE-FRAGRANCE-UNIVERSE/";
+const wa=o=>{const line="━━━━━━━━━━━━━━━━━━",sub=o.items.reduce((s,i)=>s+i.p*i.q,0);
+ return [
+ "🛍️ *NEW ORDER*",
+ "*THE FRAGRANCE UNIVERSE*",
+ line,
+ "🧾 *Order No:* "+o.no,
+ "📅 *Date:* "+o.date,
+ "",
+ "📦 *ITEMS*",
+ ...o.items.map((i,n)=>(n+1)+". *"+i.n+"*\n     "+i.s+" · "+plural(i.q,unit({s:i.s}))+" × "+GH(i.p)+" = *"+GH(i.p*i.q)+"*"),
+ line,
+ "Subtotal: "+GH(sub),
+ "Delivery ("+o.zone+"): "+GH(o.fee),
+ "💰 *TOTAL: "+GH(o.total)+"*",
+ "💳 *Payment:* "+(o.pay==="momo"?"Mobile money (MoMo)":"Pay on delivery"),
+ line,
+ "👤 *CUSTOMER DETAILS*",
+ "*Name:* "+o.name,
+ "📞 *Phone:* "+o.phone,
+ "📍 *Address:* "+o.addr,
+ line,
+ "Please confirm my order. Thank you! 🙏",
+ "🔎 Track this order: "+SITE+"#track"].join("\n")};
 function place(){
  const n=$("#cn1").value.trim(),p=$("#cp").value.trim(),a=$("#ca").value.trim();
  if(!n||!p||!a){$("#ce").textContent="Enter your name, phone number and delivery address.";return}
@@ -650,7 +673,7 @@ function place(){
  if(L.some(l=>l.q>l.v.k)){$("#ce").textContent="Some items are low on stock. Reduce the quantity and try again.";return}
  if(L.some(l=>l.q<moq(l.v))){$("#ce").textContent="Some items are below the minimum order quantity.";return}
  L.forEach(l=>l.v.k-=l.q);DB.seq++;
- const sub=L.reduce((s,l)=>s+l.v.p*l.q,0),o={no:"TFU-"+DB.seq,date:new Date().toLocaleString(),name:n,phone:p,addr:a,zone:z.n,fee:z.fee,pay:$("#cm").value,status:"New",
+ const sub=L.reduce((s,l)=>s+l.v.p*l.q,0),o={no:"TFU-"+DB.seq,date:new Date().toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}),name:n,phone:p,addr:a,zone:z.n,fee:z.fee,pay:$("#cm").value,status:"New",
  items:L.map(l=>({pid:l.p.id,i:+l.i,n:l.p.n,s:l.v.s,p:l.v.p,q:l.q})),total:sub+z.fee};
  DB.orders.unshift(o);save();cart={};saveCart();done=o;shop();drawer()}
 
