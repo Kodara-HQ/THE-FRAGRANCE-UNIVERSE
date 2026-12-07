@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Fragrance Universe | Air Fresheners, Diffusers &amp; Disinfectants in Accra</title>
 <meta name="description" content="Wholesale air fresheners, diffusers, disinfectants, gel fresheners and candles. Air Wick, Zoflora, Glade, Ikeda, Initial, Veyes and aer. Delivery across Accra and Tema.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="The Fragrance Universe">
 <meta property="og:description" content="Wholesale air fresheners, diffusers and disinfectants. Delivery across Accra and Tema.">
 <meta property="og:image" content="images/logo.png">
@@ -58,24 +58,24 @@ button{cursor:pointer}
 /* announcement + header */
 .ann{background:var(--pu-d);color:#E9DCF7;font-size:13px;text-align:center;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
 .ann b{color:var(--go2);font-weight:600}
-header{position:sticky;top:0;z-index:30;background:#000;border-bottom:1px solid rgba(212,160,23,.35)}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:3px solid var(--go);box-shadow:0 2px 14px rgba(29,17,40,.06)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;background:none;border:0;padding:0}
 .logo img{height:60px;width:auto}
 .nav{display:flex;align-items:center;gap:4px}
-.nav button.lnk{background:none;border:0;color:#E9DCF7;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;transition:color .15s,background .15s}
-.nav button.lnk:hover{color:#fff;background:rgba(255,255,255,.08)}
-.nav button.lnk.on{color:var(--go2)}
+.nav button.lnk{background:none;border:0;color:var(--ink);font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;transition:color .15s,background .15s}
+.nav button.lnk:hover{color:var(--pu);background:var(--soft)}
+.nav button.lnk.on{color:var(--pu);background:var(--soft)}
 .cartbtn{position:relative;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--go2),var(--go));color:#1D1128;border:0;border-radius:999px;padding:10px 18px;font-weight:700;margin-left:6px}
 .cartbtn svg{width:19px;height:19px}
 .badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#1D1128;color:#fff;font-size:12px}
 .badge.bump{animation:bump .4s}
 @keyframes bump{40%{transform:scale(1.35)}}
-.menu{display:none;background:none;border:0;color:#fff;padding:8px}
+.menu{display:none;background:none;border:0;color:var(--ink);padding:8px}
 .menu svg{width:26px;height:26px}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% 10%,rgba(106,31,168,.55),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(212,160,23,.18),transparent 60%),linear-gradient(180deg,#000 0%,#14041F 55%,#22073A 100%);color:#fff}
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% 10%,rgba(106,31,168,.55),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(212,160,23,.18),transparent 60%),linear-gradient(180deg,#14041F 0%,#1B0630 55%,#22073A 100%);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:48px;padding-bottom:56px}
 .hero h1{font-size:clamp(40px,5.6vw,66px);margin:14px 0 16px}
 .hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--go2),var(--go));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -190,7 +190,7 @@ input:focus,select:focus{outline:none;border-color:var(--pu)}
 /* footer */
 footer{background:#000;color:#BBADCC;padding:44px 0 32px;margin-top:52px}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
-footer img{height:70px;width:auto;margin-bottom:14px}
+footer img{height:70px;width:auto;margin-bottom:14px;background:#fff;border-radius:14px;padding:6px 10px}
 footer h4{color:#fff;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 footer a,footer button.fl{color:#BBADCC;text-decoration:none;background:none;border:0;padding:0;text-align:left;font-size:15px}
@@ -288,7 +288,7 @@ td img{width:44px;height:44px;object-fit:contain;border:1px solid var(--line);bo
  .track{grid-template-columns:1fr}
 }
 @media (max-width:860px){
- .nav{position:fixed;top:0;left:0;right:0;flex-direction:column;align-items:stretch;background:#000;padding:calc(110px + env(safe-area-inset-top,0px)) 20px 20px;transform:translateY(-110%);transition:transform .25s;z-index:-1;border-bottom:1px solid rgba(212,160,23,.35)}
+ .nav{position:fixed;top:0;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;padding:calc(110px + env(safe-area-inset-top,0px)) 20px 20px;transform:translateY(-110%);transition:transform .25s;z-index:-1;border-bottom:3px solid var(--go);box-shadow:0 12px 24px rgba(29,17,40,.12)}
  .nav.open{transform:none}
  .nav button.lnk{padding:14px;font-size:17px;text-align:left}
  .menu{display:block}
