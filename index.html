@@ -332,16 +332,24 @@ td img{width:44px;height:44px;object-fit:contain;border:1px solid var(--line);bo
  .trust{gap:16px}
 }
 .price b,.kpi b,.step::before,.chipgold b{font-variant-numeric:lining-nums}
-/* cookie consent */
-.ck{position:fixed;left:20px;bottom:20px;z-index:70;width:min(420px,calc(100% - 40px));background:#fff;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--go);border-radius:18px;box-shadow:0 24px 60px rgba(29,17,40,.25);padding:20px;display:grid;gap:12px;animation:ckin .35s ease-out}
-@keyframes ckin{from{opacity:0;transform:translateY(16px)}}
-.ck h3{font-size:22px;display:flex;align-items:center;gap:8px}
-.ck p{font-size:14px;color:var(--mut);line-height:1.55}
-.ck ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--mut);display:grid;gap:4px}
-.ck .ckb{display:flex;gap:8px;flex-wrap:wrap}
-.ck .ckb .btn{flex:1;padding:11px 16px;font-size:14px;white-space:nowrap}
-.ck .lk{background:none;border:0;padding:0;color:var(--pu);font-weight:600;font-size:13.5px;text-decoration:underline;justify-self:start}
-@media (max-width:760px){.ck{left:12px;right:12px;bottom:12px;width:auto}}
+/* cookie consent bar */
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#14041F;color:#E9DCF7;border-top:3px solid var(--go);box-shadow:0 -12px 40px rgba(0,0,0,.35);padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px));animation:ckin .35s ease-out}
+@keyframes ckin{from{transform:translateY(100%)}}
+.ck .wrap{display:flex;align-items:center;gap:24px}
+.ck .ci{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(240,198,74,.14);color:var(--go2);display:grid;place-items:center}
+.ck .ci svg{width:24px;height:24px}
+.ck .ct{flex:1;min-width:0}
+.ck h3{font-size:20px;color:#fff;margin-bottom:2px}
+.ck p{font-size:14px;color:#CBB9DF;line-height:1.5}
+.ck ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#CBB9DF;display:grid;gap:3px}
+.ck ul b{color:#fff}
+.ck .lk{background:none;border:0;padding:0;color:var(--go2);font-weight:600;font-size:13.5px;text-decoration:underline;margin-left:4px}
+.ck .ckb{flex:none;display:flex;gap:10px}
+.ck .ckb .btn{padding:11px 20px;font-size:14px;white-space:nowrap}
+.ck .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.ck .btn-line:hover{border-color:#fff}
+.ckon .waf,.ckon .toast{opacity:0;pointer-events:none}
+@media (max-width:760px){.ck .wrap{flex-wrap:wrap;gap:12px}.ck .ci{display:none}.ck .ckb{width:100%}.ck .ckb .btn{flex:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -484,12 +492,13 @@ td img{width:44px;height:44px;object-fit:contain;border:1px solid var(--line);bo
 
 <a class="waf" id="waf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.3-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg></a>
 
-<div class="ck hide" id="ck" role="dialog" aria-live="polite" aria-labelledby="ckt">
- <h3 id="ckt">We use cookies</h3>
- <p>We use cookies and similar storage on your device to keep your cart, remember your orders for tracking, and make the site work properly.</p>
- <div id="ckd" class="hide"><ul><li><b>Essential:</b> cart, order tracking and your cookie choice. Always on, because the shop needs them to work.</li><li><b>Fonts:</b> loaded from Google Fonts to display the site&#39;s typefaces.</li><li><b>No advertising or tracking cookies</b> are used.</li></ul></div>
- <button class="lk" id="ckm">Learn more</button>
- <div class="ckb"><button class="btn btn-line" id="ckn">Essential only</button><button class="btn btn-gold" id="cky">Accept all</button></div>
+<div class="ck hide" id="ck" role="region" aria-label="Cookie consent">
+ <div class="wrap">
+  <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A9 9 0 1 1 11.5 3a3.5 3.5 0 0 0 4.5 4.5 3.5 3.5 0 0 0 5 5z"/><circle cx="8.5" cy="10.5" r="1"/><circle cx="12" cy="15.5" r="1"/><circle cx="16" cy="13" r="1"/></svg></span>
+  <div class="ct"><h3>We use cookies</h3><p>We use cookies and similar storage to keep your cart, remember your orders for tracking and make the site work properly.<button class="lk" id="ckm">Learn more</button></p>
+   <div id="ckd" class="hide"><ul><li><b>Essential:</b> cart, order tracking and your cookie choice. Always on, because the shop needs them.</li><li><b>Fonts and PDF tools:</b> loaded from Google Fonts and jsDelivr to display the site and create receipts.</li><li><b>No advertising or tracking cookies</b> are used.</li></ul></div></div>
+  <div class="ckb"><button class="btn btn-line" id="ckn">Essential only</button><button class="btn btn-gold" id="cky">Accept all</button></div>
+ </div>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside id="cart" aria-hidden="true" aria-label="Shopping cart">
@@ -507,6 +516,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const I={bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
  box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',
  tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>'};
 const seed=()=>({seq:1000,zones:[{n:"Tema",fee:15},{n:"Accra Central",fee:20},{n:"Other Greater Accra",fee:30}],
 products:[
@@ -614,8 +625,10 @@ function lines(){return Object.keys(cart).map(k=>{const[id,i]=k.split("|"),p=P(i
 function drawer(o){if(o){$("#toast").classList.remove("on")}if(o!==undefined){$("#cart").classList.toggle("open",o);$("#scrim").classList.toggle("on",o);$("#cart").setAttribute("aria-hidden",!o);document.body.style.overflow=o?"hidden":""}
  const L=lines(),sub=L.reduce((a,l)=>a+l.v.p*l.q,0);$("#cn").textContent=L.reduce((a,l)=>a+l.q,0);
  if(done){const o=done;$("#cb").innerHTML=`<div class="ok"><div class="tick">${I.tick}</div><h3>Order placed</h3><p>Thank you, ${esc(o.name)}. Your order number is <b>${o.no}</b>.</p><p>Total: <b>${GH(o.total)}</b> &middot; ${o.pay==="momo"?"Mobile money":"Pay on delivery"}</p>
- <p class="msg" style="margin:16px 0">Send the order to us on WhatsApp so we can confirm it. Track it any time with your order number and phone.</p>
- <a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="${waLink(wa(o))}">Send order on WhatsApp</a>
+ <p class="msg" style="margin:16px 0">Send your PDF receipt to us on WhatsApp so we can confirm your order. On a phone, choose WhatsApp and our chat (+233 54 335 3908). On a computer, the PDF downloads and our chat opens, so attach the file there.</p>
+ <button class="btn btn-wa btn-block" id="spdf">${I.doc}Send PDF receipt on WhatsApp</button>
+ <button class="btn btn-line btn-block" style="margin-top:10px" id="dpdf">${I.dl}Download PDF receipt</button>
+ <a class="rm" style="display:inline-block;margin-top:12px" target="_blank" rel="noopener" href="${waLink(wa(o))}">Or send the order as a text message</a>
  <button class="btn btn-line btn-block" style="margin-top:10px" id="cont">Continue shopping</button></div>`;return}
  if(!L.length){$("#cb").innerHTML=`<div class="emptyc">${I.bag}<p><b>Your cart is empty.</b></p><p class="msg" style="margin:6px 0 20px">Add products to start your order.</p><button class="btn btn-pu" id="cont">Browse products</button></div>`;return}
  $("#cb").innerHTML=`${L.map(l=>`<div class="ln"><img src="${esc(imgOf(l.p,l.v))}" alt=""><div><b>${esc(l.p.n)}</b><small>${esc(l.v.s)} &middot; ${GH(l.v.p)} ${perTxt(l.v)}</small>
@@ -635,6 +648,8 @@ $("#cb").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(n<moq(l.v))delete cart[k];else if(n<=l.v.k)cart[k]=n;else toast("No more stock available for this item");saveCart();keepForm(drawer)}
  if(b.dataset.rm){delete cart[b.dataset.rm];saveCart();keepForm(drawer)}
  if(b.id==="po")place();
+ if(b.id==="spdf"&&done)pdfShare(done,b);
+ if(b.id==="dpdf"&&done)pdfDownload(done,b);
  if(b.id==="cont"){done=null;drawer(false);go("shop")}};
 function keepForm(fn){const ids=["cn1","cp","ca","cz","cm"],v={};ids.forEach(i=>{const el=$("#"+i);if(el)v[i]=el.value});fn();ids.forEach(i=>{const el=$("#"+i);if(el&&v[i]!==undefined)el.value=v[i]});const z=$("#cz");if(z&&z.onchange)z.onchange()}
 $("#oc").onclick=()=>drawer(true);
@@ -665,6 +680,69 @@ const wa=o=>{const line="━━━━━━━━━━━━━━━━━━"
  line,
  "Please confirm my order. Thank you! 🙏",
  "🔎 Track this order: "+SITE+"#track"].join("\n")};
+/* PDF receipt */
+let jsp=null,logoJ=null;
+function loadPDF(){return jsp||(jsp=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";s.onload=()=>res(window.jspdf.jsPDF);s.onerror=()=>{jsp=null;rej(new Error("PDF library failed to load"))};document.head.appendChild(s)}))}
+function loadLogo(){return logoJ||(logoJ=new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);res({d:c.toDataURL("image/jpeg",.92),w:c.width,h:c.height})};im.onerror=()=>res(null);im.src="images/logo.png?v=2"}))}
+const pdfName=o=>`${o.no}-The-Fragrance-Universe.pdf`;
+const M=n=>"GHS "+Number(n).toLocaleString("en-GH",{minimumFractionDigits:2,maximumFractionDigits:2});
+async function pdfOf(o){const[J,logo]=await Promise.all([loadPDF(),loadLogo()]);
+ const d=new J({unit:"mm",format:"a4"}),W=210,L=14,R=W-14;
+ const C={dk:[34,7,58],pu:[75,15,122],go:[212,160,23],ink:[29,17,40],mut:[107,95,120],line:[228,218,240],soft:[246,241,251],wh:[255,255,255]};
+ const fill=c=>d.setFillColor(...c),col=c=>d.setTextColor(...c),font=(w,s)=>{d.setFont("helvetica",w);d.setFontSize(s)};
+ // header band
+ fill(C.dk);d.rect(0,0,W,48,"F");fill(C.go);d.rect(0,48,W,1.8,"F");
+ fill(C.wh);d.roundedRect(L,8,34,32,3,3,"F");
+ if(logo){const h=28,w=h*logo.w/logo.h;d.addImage(logo.d,"JPEG",L+17-w/2,10,w,h)}
+ col(C.wh);font("bold",24);d.text("ORDER RECEIPT",R,21,{align:"right"});
+ col([233,220,247]);font("normal",10);d.text("The Fragrance Universe",R,28,{align:"right"});d.text("WhatsApp / Call: +233 54 335 3908",R,33.5,{align:"right"});d.text("Delivery across Accra & Tema",R,39,{align:"right"});
+ // meta row
+ let y=62;const meta=[["ORDER NUMBER",o.no],["ORDER DATE",o.date],["PAYMENT",o.pay==="momo"?"Mobile money (MoMo)":"Pay on delivery"],["STATUS",o.status==="New"?"Awaiting confirmation":o.status]];
+ meta.forEach(([k,v],i)=>{const x=L+i*45.5;col(C.mut);font("bold",7.5);d.text(k,x,y);col(C.ink);font("bold",10.5);d.text(d.splitTextToSize(String(v),43),x,y+6)});
+ // bill to
+ y=78;fill(C.soft);d.roundedRect(L,y,R-L,34,3,3,"F");fill(C.go);d.rect(L,y,1.6,34,"F");
+ col(C.mut);font("bold",7.5);d.text("BILL TO",L+7,y+8);d.text("DELIVER TO",L+100,y+8);
+ col(C.ink);font("bold",12);d.text(d.splitTextToSize(o.name,85),L+7,y+15);
+ font("normal",10);col(C.ink);d.text("Phone: "+o.phone,L+7,y+22);
+ d.text(d.splitTextToSize(o.addr,80),L+100,y+15);col(C.mut);d.text("Zone: "+o.zone,L+100,y+28);
+ // items table
+ y=124;const X={n:L+4,item:L+12,size:L+74,qty:L+108,unit:R-36,amt:R-4};
+ fill(C.pu);d.roundedRect(L,y,R-L,10,2,2,"F");col(C.wh);font("bold",8.5);
+ d.text("#",X.n,y+6.5);d.text("ITEM",X.item,y+6.5);d.text("SIZE",X.size,y+6.5);d.text("QTY",X.qty,y+6.5);d.text("UNIT PRICE",X.unit,y+6.5,{align:"right"});d.text("AMOUNT",X.amt,y+6.5,{align:"right"});
+ y+=10;let sub=0;
+ o.items.forEach((it,i)=>{const nm=d.splitTextToSize(it.n,58),sz=d.splitTextToSize(it.s,31),h=Math.max(nm.length,sz.length)*5+6;
+  if(y+h>235){d.addPage();y=20}
+  if(i%2){fill(C.soft);d.rect(L,y,R-L,h,"F")}
+  col(C.mut);font("normal",9.5);d.text(String(i+1),X.n,y+6.5);
+  col(C.ink);font("bold",9.5);d.text(nm,X.item,y+6.5);
+  font("normal",9.5);col(C.mut);d.text(sz,X.size,y+6.5);
+  col(C.ink);d.text(plural(it.q,unit({s:it.s})),X.qty,y+6.5);
+  d.text(M(it.p),X.unit,y+6.5,{align:"right"});font("bold",9.5);d.text(M(it.p*it.q),X.amt,y+6.5,{align:"right"});
+  d.setDrawColor(...C.line);d.setLineWidth(.2);d.line(L,y+h,R,y+h);y+=h;sub+=it.p*it.q});
+ // totals
+ y+=8;if(y>235){d.addPage();y=20}
+ const tx=R-78;col(C.mut);font("normal",10);
+ d.text("Subtotal",tx,y+5);col(C.ink);d.text(M(sub),R-4,y+5,{align:"right"});
+ col(C.mut);d.text("Delivery ("+o.zone+")",tx,y+12);col(C.ink);d.text(M(o.fee),R-4,y+12,{align:"right"});
+ fill(C.go);d.roundedRect(tx-4,y+17,R-tx+4,13,2,2,"F");col(C.ink);font("bold",12);d.text("TOTAL",tx,y+25.5);d.text(M(o.total),R-4,y+25.5,{align:"right"});
+ // next steps
+ col(C.pu);font("bold",10);d.text("What happens next",L,y+5);col(C.mut);font("normal",9);
+ d.text(d.splitTextToSize("1. We confirm your order on WhatsApp.\n2. We deliver to your address in "+o.zone+".\n3. "+(o.pay==="momo"?"Pay by mobile money as agreed on WhatsApp.":"Pay cash or MoMo when your order arrives."),95),L,y+11.5);
+ // footer
+ const fy=280;d.setDrawColor(...C.line);d.setLineWidth(.4);d.line(L,fy-8,R,fy-8);
+ col(C.pu);font("bold",11);d.text("Thank you for shopping with The Fragrance Universe!",W/2,fy-2,{align:"center"});
+ col(C.mut);font("normal",8.5);d.text("Track your order: "+SITE+"#track   |   WhatsApp: +233 54 335 3908",W/2,fy+4,{align:"center"});
+ d.setProperties({title:"Order "+o.no+" - The Fragrance Universe",author:"The Fragrance Universe"});
+ return d}
+async function pdfDownload(o,btn){const t=btn&&btn.innerHTML;if(btn){btn.disabled=true;btn.textContent="Preparing PDF..."}
+ try{(await pdfOf(o)).save(pdfName(o))}catch(e){toast("Could not create the PDF. Check your connection and try again.")}
+ if(btn){btn.disabled=false;btn.innerHTML=t}}
+async function pdfShare(o,btn){const t=btn.innerHTML;btn.disabled=true;btn.textContent="Preparing PDF...";
+ try{const d=await pdfOf(o),file=new File([d.output("blob")],pdfName(o),{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Order "+o.no,text:"New order "+o.no+" - The Fragrance Universe. Total "+GH(o.total)+". Receipt attached."}).catch(()=>{})}
+  else{d.save(pdfName(o));window.open(waLink(wa(o)+"\n\n📎 PDF receipt attached: "+pdfName(o)),"_blank");toast("PDF downloaded. Attach it in the WhatsApp chat.")}}
+ catch(e){toast("Could not create the PDF. Check your connection and try again.")}
+ btn.disabled=false;btn.innerHTML=t}
 function newOrderNo(){const d=new Date(),dd=String(d.getDate()).padStart(2,"0"),mm=String(d.getMonth()+1).padStart(2,"0");let no;
  do{const r=new Uint32Array(1);(window.crypto||{getRandomValues:a=>{a[0]=Math.random()*4294967296}}).getRandomValues(r);no="TFU-"+dd+mm+"-"+String(r[0]%10000).padStart(4,"0")}while(DB.orders.some(o=>o.no===no));return no}
 function place(){
@@ -677,13 +755,15 @@ function place(){
  L.forEach(l=>l.v.k-=l.q);DB.seq++;const no=newOrderNo();
  const sub=L.reduce((s,l)=>s+l.v.p*l.q,0),o={no,date:new Date().toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}),name:n,phone:p,addr:a,zone:z.n,fee:z.fee,pay:$("#cm").value,status:"New",
  items:L.map(l=>({pid:l.p.id,i:+l.i,n:l.p.n,s:l.v.s,p:l.v.p,q:l.q})),total:sub+z.fee};
- DB.orders.unshift(o);save();cart={};saveCart();done=o;shop();drawer()}
+ DB.orders.unshift(o);save();cart={};saveCart();done=o;shop();drawer();loadPDF().catch(()=>{});loadLogo()}
 
 /* tracking */
 $("#tg").onclick=()=>{const no=$("#tn").value.trim().toUpperCase(),ph=$("#tp").value.trim(),o=DB.orders.find(x=>x.no===no&&x.phone===ph);
  $("#tr").innerHTML=o?`<div class="panel"><span class="eyebrow">Order</span><h2 style="font-size:34px;margin:8px 0 4px">${o.no}</h2><p class="msg">${esc(o.date)} &middot; ${GH(o.total)} &middot; ${o.items.reduce((s,i)=>s+i.q,0)} items</p>
- ${o.status==="Cancelled"?'<p class="err" style="margin-top:16px">This order was cancelled.</p>':`<div class="tl">${STAT.slice(0,4).map((s,i)=>`<div class="${i<=STAT.indexOf(o.status)?"on":""}"><i>${i<=STAT.indexOf(o.status)?"&#10003;":i+1}</i>${s}</div>`).join("")}</div>`}</div>`
+ ${o.status==="Cancelled"?'<p class="err" style="margin-top:16px">This order was cancelled.</p>':`<div class="tl">${STAT.slice(0,4).map((s,i)=>`<div class="${i<=STAT.indexOf(o.status)?"on":""}"><i>${i<=STAT.indexOf(o.status)?"&#10003;":i+1}</i>${s}</div>`).join("")}</div>`}<button class="btn btn-line" style="margin-top:16px" id="tpdf" data-no="${o.no}">${I.dl}Download PDF receipt</button></div>`
  :'<div class="panel"><p class="err">No order found. Check the order number and phone number.</p></div>'};
+
+$("#tr").onclick=e=>{const b=e.target.closest("#tpdf");if(b)pdfDownload(DB.orders.find(x=>x.no===b.dataset.no),b)};
 
 /* admin */
 function admin(){
@@ -694,11 +774,11 @@ function admin(){
  let h=`<span class="eyebrow">Dashboard</span><h1>Admin</h1><div class="tabs">${["Products","Orders","Delivery","Reports"].map(t=>`<button class="chip" aria-pressed="${t===tab}" data-t="${t}">${t}</button>`).join("")}<button class="chip" data-t="out">Sign out</button></div>`;
  if(tab==="Products")h+=`<div class="panel" style="margin-bottom:18px"><h3 style="font-size:24px;margin-bottom:12px">Add product</h3><div class="grid2"><input id="an" placeholder="Name"><input id="ab" placeholder="Brand"><input id="af" placeholder="Category"><input id="at" placeholder="Type"><input id="as" placeholder="Size / pack"><input id="ap" placeholder="Price (GH₵)" inputmode="decimal"><input id="am" placeholder="Min. order" inputmode="numeric"><input id="ak" placeholder="Stock" inputmode="numeric"><input id="ai" placeholder="Image path or URL"></div><div style="margin-top:12px"><button class="btn btn-pu" id="aa">Add product</button> <span class="err" id="ae"></span></div></div>
  <div class="tbl"><table><tr><th></th><th>Product</th><th>Size</th><th>Price (GH₵)</th><th>Min. order</th><th>Stock</th><th>Visible</th></tr>${DB.products.map(p=>p.v.map((v,i)=>`<tr><td>${i?"":`<img src="${esc(imgOf(p,v))}" alt="">`}</td><td>${i?"":esc(p.n)+"<br><small class=msg>"+esc(p.f)+"</small>"}</td><td>${esc(v.s)}</td><td><input type="number" min="0" value="${v.p}" data-e="p" data-a="${p.id}" data-b="${i}"></td><td><input type="number" min="1" value="${moq(v)}" data-e="m" data-a="${p.id}" data-b="${i}"></td><td><input type="number" min="0" value="${v.k}" data-e="k" data-a="${p.id}" data-b="${i}"></td><td>${i?"":`<input type="checkbox" ${p.on?"checked":""} data-e="on" data-a="${p.id}" style="width:auto">`}</td></tr>`).join("")).join("")}</table></div>`;
- if(tab==="Orders")h+=DB.orders.length?`<div class="tbl"><table><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>${DB.orders.map(o=>`<tr><td><b>${o.no}</b><br><small class=msg>${esc(o.date)}</small></td><td>${esc(o.name)}<br><small class=msg>${esc(o.phone)} &middot; ${esc(o.zone)}<br>${esc(o.addr)}</small></td><td>${o.items.map(i=>`${i.q} x ${esc(i.n)} <small class=msg>(${esc(i.s)})</small>`).join("<br>")}</td><td>${GH(o.total)}<br><small class=msg>${o.pay==="momo"?"MoMo":"On delivery"}</small></td><td><select data-o="${o.no}">${STAT.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</table></div>`:'<div class="panel"><p class="msg">No orders yet. New orders appear here.</p></div>';
+ if(tab==="Orders")h+=DB.orders.length?`<div class="tbl"><table><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>${DB.orders.map(o=>`<tr><td><b>${o.no}</b><br><small class=msg>${esc(o.date)}</small></td><td>${esc(o.name)}<br><small class=msg>${esc(o.phone)} &middot; ${esc(o.zone)}<br>${esc(o.addr)}</small></td><td>${o.items.map(i=>`${i.q} x ${esc(i.n)} <small class=msg>(${esc(i.s)})</small>`).join("<br>")}</td><td>${GH(o.total)}<br><small class=msg>${o.pay==="momo"?"MoMo":"On delivery"}</small><br><button class="rm" data-pdf="${o.no}">PDF receipt</button></td><td><select data-o="${o.no}">${STAT.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</table></div>`:'<div class="panel"><p class="msg">No orders yet. New orders appear here.</p></div>';
  if(tab==="Delivery")h+=`<div class="panel f" style="max-width:480px">${DB.zones.map((z,i)=>`<div style="display:flex;gap:8px"><input value="${esc(z.n)}" data-z="n" data-a="${i}"><input type="number" min="0" value="${z.fee}" data-z="fee" data-a="${i}" style="max-width:110px"></div>`).join("")}<div style="display:flex;gap:8px"><input id="zn" placeholder="New zone"><input id="zf" type="number" placeholder="Fee" style="max-width:110px"></div><button class="btn btn-pu" id="za">Add zone</button></div>`;
  if(tab==="Reports")h+=`<div class="kpi"><div>Revenue<b>${GH(rev)}</b></div><div>Orders<b>${act.length}</b></div><div>New orders<b>${DB.orders.filter(o=>o.status==="New").length}</b></div><div>Products<b>${DB.products.length}</b></div></div><div class="panel"><h3 style="font-size:24px;margin-bottom:10px">Low stock</h3>${low.length?low.map(x=>`<p>${esc(x)}</p>`).join(""):'<p class="msg">All products are well stocked.</p>'}</div>`;
  $("#adm").innerHTML=h}
-$("#adm").onclick=e=>{const t=e.target.dataset.t;if(t){if(t==="out")authed=false;else tab=t;admin();return}
+$("#adm").onclick=e=>{if(e.target.dataset.pdf){pdfDownload(DB.orders.find(x=>x.no===e.target.dataset.pdf),e.target);return}const t=e.target.dataset.t;if(t){if(t==="out")authed=false;else tab=t;admin();return}
  if(e.target.id==="aa"){const n=$("#an").value.trim(),p=+$("#ap").value,k=+$("#ak").value;if(!n||!(p>=0)||$("#ap").value===""){$("#ae").textContent="Enter a name and price.";return}
   DB.products.push({id:Date.now(),b:$("#ab").value.trim(),n,f:$("#af").value.trim()||"Other",t:$("#at").value.trim()||"Air freshener",on:1,img:$("#ai").value.trim(),d:"",v:[{s:$("#as").value.trim()||"Each",p,k:k||0,m:+$("#am").value||1}]});save();shop();admin()}
  if(e.target.id==="za"&&$("#zn").value.trim()){DB.zones.push({n:$("#zn").value.trim(),fee:+$("#zf").value||0});save();admin()}};
@@ -711,7 +791,7 @@ $("#adm").onchange=e=>{const d=e.target.dataset,el=e.target;
 
 /* cookie consent */
 const CK="tfu_cookie_consent";
-function ckShow(o){$("#ck").classList.toggle("hide",!o)}
+function ckShow(o){$("#ck").classList.toggle("hide",!o);document.body.classList.toggle("ckon",o)}
 function ckSet(v){try{localStorage.setItem(CK,JSON.stringify({v,at:new Date().toISOString()}))}catch(e){}ckShow(false);toast(v==="all"?"Thanks! Your cookie preferences are saved.":"Saved. Only essential cookies will be used.")}
 $("#cky").onclick=()=>ckSet("all");$("#ckn").onclick=()=>ckSet("essential");
 $("#ckm").onclick=()=>{const d=$("#ckd").classList.toggle("hide");$("#ckm").textContent=d?"Learn more":"Show less"};
