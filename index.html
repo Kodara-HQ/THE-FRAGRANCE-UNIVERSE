@@ -446,7 +446,7 @@ td img{width:44px;height:44px;object-fit:contain;border:1px solid var(--line);bo
     <details><summary>Where do you deliver and how much does it cost?</summary><p>We deliver across Greater Accra. The delivery fee depends on your zone (Tema, Accra Central or other areas of Greater Accra) and is shown at checkout before you place your order.</p></details>
     <details><summary>How can I pay?</summary><p>Pay cash or mobile money on delivery, or pay by mobile money when you confirm your order with us on WhatsApp.</p></details>
     <details><summary>Are prices per piece or per pack?</summary><p>It depends on the product. Every price shows its unit, for example "per pc", "per pack" or "per box". Ikeda 60 ml and Initial come in packs of 12, Aer Power Pocket in packs of 6.</p></details>
-    <details><summary>How do I track my order?</summary><p>Use the Track order page with your order number (for example TFU-1001) and the phone number you ordered with.</p></details>
+    <details><summary>How do I track my order?</summary><p>Use the Track order page with your order number (for example TFU-0712-4831) and the phone number you ordered with.</p></details>
    </div>
   </div>
  </section>
@@ -463,7 +463,7 @@ td img{width:44px;height:44px;object-fit:contain;border:1px solid var(--line);bo
  <div class="wrap page">
   <span class="eyebrow">Order status</span><h1>Track your order</h1><p class="msg">Enter the order number from your confirmation and the phone number you used.</p>
   <div class="track">
-   <div class="panel f"><label for="tn">Order number</label><input id="tn" placeholder="e.g. TFU-1001" autocomplete="off"><label for="tp">Phone number</label><input id="tp" placeholder="Phone used for the order" inputmode="tel"><button class="btn btn-pu" id="tg">Check status</button></div>
+   <div class="panel f"><label for="tn">Order number</label><input id="tn" placeholder="e.g. TFU-0712-4831" autocomplete="off"><label for="tp">Phone number</label><input id="tp" placeholder="Phone used for the order" inputmode="tel"><button class="btn btn-pu" id="tg">Check status</button></div>
    <div id="tr"></div>
   </div>
  </div>
@@ -665,6 +665,8 @@ const wa=o=>{const line="━━━━━━━━━━━━━━━━━━"
  line,
  "Please confirm my order. Thank you! 🙏",
  "🔎 Track this order: "+SITE+"#track"].join("\n")};
+function newOrderNo(){const d=new Date(),dd=String(d.getDate()).padStart(2,"0"),mm=String(d.getMonth()+1).padStart(2,"0");let no;
+ do{const r=new Uint32Array(1);(window.crypto||{getRandomValues:a=>{a[0]=Math.random()*4294967296}}).getRandomValues(r);no="TFU-"+dd+mm+"-"+String(r[0]%10000).padStart(4,"0")}while(DB.orders.some(o=>o.no===no));return no}
 function place(){
  const n=$("#cn1").value.trim(),p=$("#cp").value.trim(),a=$("#ca").value.trim();
  if(!n||!p||!a){$("#ce").textContent="Enter your name, phone number and delivery address.";return}
@@ -672,8 +674,8 @@ function place(){
  const z=DB.zones[$("#cz").value],L=lines();
  if(L.some(l=>l.q>l.v.k)){$("#ce").textContent="Some items are low on stock. Reduce the quantity and try again.";return}
  if(L.some(l=>l.q<moq(l.v))){$("#ce").textContent="Some items are below the minimum order quantity.";return}
- L.forEach(l=>l.v.k-=l.q);DB.seq++;
- const sub=L.reduce((s,l)=>s+l.v.p*l.q,0),o={no:"TFU-"+DB.seq,date:new Date().toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}),name:n,phone:p,addr:a,zone:z.n,fee:z.fee,pay:$("#cm").value,status:"New",
+ L.forEach(l=>l.v.k-=l.q);DB.seq++;const no=newOrderNo();
+ const sub=L.reduce((s,l)=>s+l.v.p*l.q,0),o={no,date:new Date().toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}),name:n,phone:p,addr:a,zone:z.n,fee:z.fee,pay:$("#cm").value,status:"New",
  items:L.map(l=>({pid:l.p.id,i:+l.i,n:l.p.n,s:l.v.s,p:l.v.p,q:l.q})),total:sub+z.fee};
  DB.orders.unshift(o);save();cart={};saveCart();done=o;shop();drawer()}
 
