@@ -234,6 +234,7 @@ aside#cart.open{transform:none}
 .ok .tick svg{width:32px;height:32px}
 .ok h3{font-size:30px;margin-bottom:8px}
 .ok p{color:var(--mut);margin-bottom:8px}
+.pdfnote{text-align:left;background:#E9F9EF;border:1px solid #BFE8CF;color:#0B5A2C!important;border-radius:12px;padding:12px 14px;margin:12px 0 0!important;font-size:14px;line-height:1.55}
 
 /* quick view */
 dialog{border:0;border-radius:24px;padding:0;max-width:880px;width:calc(100% - 32px);box-shadow:var(--sh2);color:var(--ink)}
@@ -625,10 +626,10 @@ function lines(){return Object.keys(cart).map(k=>{const[id,i]=k.split("|"),p=P(i
 function drawer(o){if(o){$("#toast").classList.remove("on")}if(o!==undefined){$("#cart").classList.toggle("open",o);$("#scrim").classList.toggle("on",o);$("#cart").setAttribute("aria-hidden",!o);document.body.style.overflow=o?"hidden":""}
  const L=lines(),sub=L.reduce((a,l)=>a+l.v.p*l.q,0);$("#cn").textContent=L.reduce((a,l)=>a+l.q,0);
  if(done){const o=done;$("#cb").innerHTML=`<div class="ok"><div class="tick">${I.tick}</div><h3>Order placed</h3><p>Thank you, ${esc(o.name)}. Your order number is <b>${o.no}</b>.</p><p>Total: <b>${GH(o.total)}</b> &middot; ${o.pay==="momo"?"Mobile money":"Pay on delivery"}</p>
- <p class="msg" style="margin:16px 0">Send your PDF receipt to us on WhatsApp so we can confirm your order. On a phone, choose WhatsApp and our chat (+233 54 335 3908). On a computer, the PDF downloads and our chat opens, so attach the file there.</p>
+ <p class="msg" style="margin:16px 0">Send your PDF receipt to us on WhatsApp (+233 54 335 3908) so we can confirm your order.</p>
  <button class="btn btn-wa btn-block" id="spdf">${I.doc}Send PDF receipt on WhatsApp</button>
+ <p class="pdfnote hide" id="pdfnote"></p>
  <button class="btn btn-line btn-block" style="margin-top:10px" id="dpdf">${I.dl}Download PDF receipt</button>
- <a class="rm" style="display:inline-block;margin-top:12px" target="_blank" rel="noopener" href="${waLink(wa(o))}">Or send the order as a text message</a>
  <button class="btn btn-line btn-block" style="margin-top:10px" id="cont">Continue shopping</button></div>`;return}
  if(!L.length){$("#cb").innerHTML=`<div class="emptyc">${I.bag}<p><b>Your cart is empty.</b></p><p class="msg" style="margin:6px 0 20px">Add products to start your order.</p><button class="btn btn-pu" id="cont">Browse products</button></div>`;return}
  $("#cb").innerHTML=`${L.map(l=>`<div class="ln"><img src="${esc(imgOf(l.p,l.v))}" alt=""><div><b>${esc(l.p.n)}</b><small>${esc(l.v.s)} &middot; ${GH(l.v.p)} ${perTxt(l.v)}</small>
@@ -657,29 +658,7 @@ const closeCart=()=>{done=null;drawer(false)};
 $("#cx").onclick=closeCart;$("#scrim").onclick=closeCart;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#cart").classList.contains("open"))closeCart()});
 const SITE="https://kodara-hq.github.io/THE-FRAGRANCE-UNIVERSE/";
-const wa=o=>{const line="━━━━━━━━━━━━━━━━━━",sub=o.items.reduce((s,i)=>s+i.p*i.q,0);
- return [
- "🛍️ *NEW ORDER*",
- "*THE FRAGRANCE UNIVERSE*",
- line,
- "🧾 *Order No:* "+o.no,
- "📅 *Date:* "+o.date,
- "",
- "📦 *ITEMS*",
- ...o.items.map((i,n)=>(n+1)+". *"+i.n+"*\n     "+i.s+" · "+plural(i.q,unit({s:i.s}))+" × "+GH(i.p)+" = *"+GH(i.p*i.q)+"*"),
- line,
- "Subtotal: "+GH(sub),
- "Delivery ("+o.zone+"): "+GH(o.fee),
- "💰 *TOTAL: "+GH(o.total)+"*",
- "💳 *Payment:* "+(o.pay==="momo"?"Mobile money (MoMo)":"Pay on delivery"),
- line,
- "👤 *CUSTOMER DETAILS*",
- "*Name:* "+o.name,
- "📞 *Phone:* "+o.phone,
- "📍 *Address:* "+o.addr,
- line,
- "Please confirm my order. Thank you! 🙏",
- "🔎 Track this order: "+SITE+"#track"].join("\n")};
+const waShort=o=>`Hello The Fragrance Universe, I have placed order ${o.no} (total GHS ${Number(o.total).toLocaleString("en-GH")}). My PDF receipt is attached.`;
 /* PDF receipt */
 let jsp=null,logoJ=null;
 function loadPDF(){return jsp||(jsp=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";s.onload=()=>res(window.jspdf.jsPDF);s.onerror=()=>{jsp=null;rej(new Error("PDF library failed to load"))};document.head.appendChild(s)}))}
@@ -739,8 +718,10 @@ async function pdfDownload(o,btn){const t=btn&&btn.innerHTML;if(btn){btn.disable
  if(btn){btn.disabled=false;btn.innerHTML=t}}
 async function pdfShare(o,btn){const t=btn.innerHTML;btn.disabled=true;btn.textContent="Preparing PDF...";
  try{const d=await pdfOf(o),file=new File([d.output("blob")],pdfName(o),{type:"application/pdf"});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Order "+o.no,text:"New order "+o.no+" - The Fragrance Universe. Total "+GH(o.total)+". Receipt attached."}).catch(()=>{})}
-  else{d.save(pdfName(o));window.open(waLink(wa(o)+"\n\n📎 PDF receipt attached: "+pdfName(o)),"_blank");toast("PDF downloaded. Attach it in the WhatsApp chat.")}}
+  const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(mobile&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Order "+o.no}).catch(()=>{})}
+  else{d.save(pdfName(o));window.open(waLink(waShort(o)),"_blank");
+   const n=$("#pdfnote");if(n){n.classList.remove("hide");n.innerHTML=`<b>Your PDF receipt has downloaded.</b> In the WhatsApp chat that opened, click the <b>+</b> (or paperclip) button, choose <b>Document</b>, select <b>${esc(pdfName(o))}</b> from your Downloads folder and press send.`}}}
  catch(e){toast("Could not create the PDF. Check your connection and try again.")}
  btn.disabled=false;btn.innerHTML=t}
 function newOrderNo(){const d=new Date(),dd=String(d.getDate()).padStart(2,"0"),mm=String(d.getMonth()+1).padStart(2,"0");let no;
