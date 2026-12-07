@@ -6,6 +6,8 @@
 <title>The Fragrance Universe | Air Fresheners, Diffusers &amp; Disinfectants in Accra</title>
 <meta name="description" content="Wholesale air fresheners, diffusers, disinfectants, gel fresheners and candles. Air Wick, Zoflora, Glade, Ikeda, Initial, Veyes and aer. Delivery across Accra and Tema.">
 <meta name="theme-color" content="#ffffff">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <meta property="og:title" content="The Fragrance Universe">
 <meta property="og:description" content="Wholesale air fresheners, diffusers and disinfectants. Delivery across Accra and Tema.">
 <meta property="og:image" content="images/logo.png?v=2">
@@ -813,6 +815,13 @@ $("#ckm").onclick=()=>{const d=$("#ckd").classList.toggle("hide");$("#ckm").text
 $("#cks").onclick=()=>ckShow(true);
 let ckv=null;try{ckv=JSON.parse(localStorage.getItem(CK))}catch(e){}
 if(!ckv)setTimeout(()=>ckShow(true),600);
+
+/* auto-update: if a newer version of the site is online, load it */
+const BUILD="2026-12-07-15";
+function checkUpdate(){if(location.protocol==="file:")return;const url=location.href.split("#")[0];
+ fetch(url,{cache:"reload"}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD="([^"]+)"/);
+  if(m&&m[1]!==BUILD&&sessionStorage.getItem("tfu_upd")!==m[1]){sessionStorage.setItem("tfu_upd",m[1]);location.reload()}}).catch(()=>{})}
+checkUpdate();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate()});
 
 window.onhashchange=route;
 shop();drawer();route();
